@@ -1,4 +1,4 @@
 Welcome to the SonicAudioTools wiki!
 
 # Projects
-* CsbBuilder
+* [CsbBuilder](https://github.com/blueskythlikesclouds/SonicAudioTools/wiki/CsbBuilder)
