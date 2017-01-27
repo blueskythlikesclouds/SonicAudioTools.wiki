@@ -18,7 +18,7 @@ Means that a random child will be chosen and played. It can repeat twice unlike 
 A set of Synth nodes which can contain Blocks or Sounds. It is basically like a Track, however, the only difference is, if you again imagine an audio editor in your mind, it's a vertical block which has sounds grouped together, taking place in a track. Block nodes can have different playback types, which are the same as Tracks.
 
 ### Sound
-A Synth node which usually has a Track or Block as parent, but it can be also used alone. It is basically the container of the audio that is going to be played. It's referenced Sound Element nodes.
+A Synth node which usually has a Track or Block as parent, but it can be also used alone. It is basically the container of the audio that is going to be played. It references to Sound Element nodes.
 
 ## Sound Element
 Actual audio source of the sound nodes. It can have two audio sources, which are intro and loop.
