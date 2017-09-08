@@ -135,3 +135,28 @@ void mask(byte *input, byte *output, long length, uint xorValue, uint xorMultipl
 }
 ```
 * Both encryption and decryption can be done using the same method.
+## Finding Decryption Keys
+* Loop through encrypted signature and try every XOR and multiplier value until you get the letters "@UTF"
+* In pseudocode:
+```CSharp
+void findKeys(byte *encryptedSignature, byte *xorValue, byte *xorMultiplier)
+{
+    for (int xor = 0; xor < 256; xor++)
+    {
+        if ((encryptedSignature[0] ^ xor) == '@')
+        {
+            for (int mul = 0; mul < 256; mul++)
+            {
+                if (((encryptedSignature[1] ^ (byte)(xor * mul)) == 'U') &&
+                    ((encryptedSignature[2] ^ (byte)(xor * mul * mul)) == 'T') &&
+                    ((encryptedSignature[3] ^ (byte)(xor * mul * mul * mul)) == 'F'))
+                {
+                     xorValue = (byte)xor;
+                     xorMultiplier = (byte)mul;
+                     return;
+                }
+            }
+        }
+    }
+}
+```
