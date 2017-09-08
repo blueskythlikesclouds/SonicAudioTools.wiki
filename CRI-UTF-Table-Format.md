@@ -1,15 +1,16 @@
-Main data table format of CRI. Contains values with various rows using set of fields, like a Data Table.
+Data Table format created by CRI. This time, columns are named fields.
 # Format
-All data is in big endian byte order, and all offsets are non-absolute, which means that you need to add 8 to them to get the true value.
+* Everything is in Big Endian.
+* Offset values are non-absolute, 8 is needed to be added to number to get the true value.
 ## Data Types
-This format contains some special data types. They will be used in structures, so don't forget about these.
+* Extra data types that are going to be used in structures.
 ## string
 ```CSharp
 uint stringOffset;
 ```
 ### stringOffset
-* Offset to null-terminated string. 
-* Value is related to `stringPoolOffset` (see Header), so sum those two values to get the true value.
+* Offset to null-terminated string.
+* Offset is related to `stringPoolOffset` (see Header), sum with it to get the absolute offset.
 * If string value equals `<NULL>` (or simply if `stringOffset` is 0), that means it is a null empty string. In ADX2, in files like ACB, `<NULL>` doesn't exist anymore so it points to table name instead. Take this in mind while reading `tableName` in header, since table name is the first string in the string pool.
 ## byteData
 ```CSharp
@@ -17,9 +18,9 @@ uint dataOffset;
 uint dataSize;
 ```
 ### dataOffset
-* Offset of byte data. 
-* It is related to `dataPoolOffset` (see Header), so sum those two values to get the true value.
-* If this is set to 0, the data doesn't exist and it's set to null **IF** the size is also set to zero.
+* Offset to byte data. 
+* Offset is related to `dataPoolOffset` (see Header), so sum those two values to get the true value.
+* If offset is set to 0, the data doesn't exist and it's set to null **IF** the size is also set to zero.
 ### dataSize
 * Size of byte data.
 * In some ACB files, data containing UTF table bytes have offset not set to zero but have size set to zero instead. Go to `dataOffset + 8` and read an uint (and add 8 to value) to get the size.
