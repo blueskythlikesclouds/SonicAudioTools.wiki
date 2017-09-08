@@ -8,8 +8,8 @@ byte afs2Type = 0x1;
 byte offsetFieldSize;
 byte idFieldSize = 0x2;
 byte reserved1 = 0x0;
-uint alignment = 0x20;
 uint entryCount;
+uint alignment = 0x20;
 ```
 ### byte afs2Type
 Type of AFS2 Archive. 1 means ID archive, other types are unknown and probably never used.
@@ -20,10 +20,10 @@ Size of offset value of an entry.
 * 8 if **fileSize** < 0xFFFFFFFFFFFFFFFF
 ### byte idFieldSize
 Size of id value of an entry. 2 is always used.
-### uint alignment
-Value used to align the offsets of entries. 0x20 is always used.
 ### uint entryCount
 Total count of entries. Usually less than 0xFFFF
+### uint alignment
+Value used to align the offsets of entries. 0x20 is always used.
 ## Body
 ```CSharp
 unsigned var ids[entryCount];
